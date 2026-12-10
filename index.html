@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ethical Food: an interactive map and research laboratory for the full food circuit, including 3D-printed foods.">
+<title>Ethical Food — The Full Food Circuit</title>
+<style>
+:root{--bg:#f4f2eb;--paper:#fffefa;--ink:#202820;--muted:#687267;--line:#d9ded3;--green:#2d6546;--green2:#dce9dc;--lime:#c9dc91;--amber:#f1e2b8;--red:#f0d2c9;--shadow:0 12px 35px #263a2610}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:#183c2b;color:#f7f6ed;padding:22px max(22px,calc((100vw - 1180px)/2));border-bottom:5px solid #a9c77d}
+.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfe0c6;font-weight:750}.status{font-size:12px;border:1px solid #71917a;border-radius:999px;padding:5px 10px;color:#e0ead9}
+.hero{max-width:1180px;margin:34px auto 26px;padding:0 22px 8px}.hero h1{font-size:clamp(36px,6vw,68px);line-height:.99;letter-spacing:-.055em;margin:12px 0 18px;max-width:850px}.hero p{font-size:18px;color:#dce8d9;max-width:780px;margin:0}.hero .eyebrow{color:#c1d8ae;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:800}
+nav{position:sticky;top:0;z-index:5;background:#fffefaeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(18px,calc((100vw - 1180px)/2));display:flex;gap:8px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:700;color:#465347;padding:7px 11px;border-radius:999px}nav a:hover{background:var(--green2)}
+main{max-width:1180px;margin:28px auto 80px;padding:0 22px}.section{margin:34px 0 48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:16px}.section-head h2{font-size:26px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:800}.muted{color:var(--muted)}.big-number{font-size:34px;font-weight:800;letter-spacing:-.05em}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:var(--green2);font-size:11px;font-weight:750;color:#28543a}.pill.warn{background:var(--amber);color:#74551b}.pill.stop{background:var(--red);color:#783b2c}
+.circuit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stage{border:1px solid var(--line);background:#fffefa;border-radius:15px;padding:14px;min-height:135px;position:relative}.stage .num{font-size:11px;color:var(--green);font-weight:850;letter-spacing:.12em}.stage h3{margin:6px 0;font-size:17px}.stage p{margin:0;color:var(--muted);font-size:13px}.stage.feature{background:#e5eee0;border-color:#bfd1ba}.stage.feature:after{content:"CORE PATHWAY";position:absolute;right:10px;top:10px;font-size:9px;letter-spacing:.1em;color:#426b4a;font-weight:850}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#f4f6ef;border-radius:13px;padding:13px}.metric strong{display:block;font-size:20px}.metric small{color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fffefa;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;color:#425142}.tab[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px;color:#526052}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink)}.field textarea{min-height:78px;resize:vertical}
+.btn{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:10px;font-weight:750}.btn.secondary{background:#e6ece2;color:#294d34}.btn.danger{background:#7b3b2e}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#566456;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.barline{display:flex;align-items:center;gap:10px;margin:12px 0}.barline span:first-child{width:125px;font-size:13px;font-weight:700}.bar{height:10px;background:#e6e9df;border-radius:99px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:#6d9669;border-radius:99px}.barline b{width:28px;font-size:12px}
+.note{border-left:4px solid #9bbd7b;padding:10px 14px;background:#f0f4e9;border-radius:0 10px 10px 0;color:#465646;font-size:13px}.warning{border-left-color:#d3a34a;background:#fbf4e5}
+.experiment{display:flex;justify-content:space-between;gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}.experiment:last-child{border:0}.experiment h4{margin:0 0 3px}.experiment p{margin:0;color:var(--muted);font-size:13px}
+footer{background:#183c2b;color:#d9e5d4;padding:28px max(22px,calc((100vw - 1180px)/2));font-size:13px}
+@media(max-width:800px){.span-8,.span-6,.span-4{grid-column:span 12}.circuit{grid-template-columns:repeat(2,1fr)}.metric-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.circuit,.formgrid{grid-template-columns:1fr}.hero{margin-top:25px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><div class="brand">Ethical Food / Research & Systems Lab</div><div class="status">FOUNDATION BUILD · NOT A CERTIFICATION</div></div>
+  <div class="hero">
+    <div class="eyebrow">A complete food system, designed as a circuit</div>
+    <h1>Food should leave a better world than it found.</h1>
+    <p>From soil and fermentation to digitally printed meals, local distribution, and nutrient recovery: map the whole system, measure its tradeoffs, and make its claims accountable.</p>
+  </div>
+</header>
+<nav aria-label="Main navigation">
+  <a href="#circuit">The circuit</a><a href="#principles">Principles</a><a href="#lab">Interactive lab</a><a href="#printed">Printed foods</a><a href="#experiments">Experiments</a><a href="#governance">Governance</a>
+</nav>
+<main>
+<section class="section" id="circuit">
+  <div class="section-head"><div><div class="kicker">01 / System map</div><h2>The full food circuit</h2><p>Every stage has material inputs, outputs, evidence, and consequences. Recovery loops back into production rather than ending at disposal.</p></div><span class="pill">8 connected stages</span></div>
+  <div class="circuit">
+    <article class="stage"><div class="num">01 · GROW</div><h3>Land & water</h3><p>Soil, crops, agroforestry, controlled environments, hydroponics, urban growing.</p></article>
+    <article class="stage"><div class="num">02 · PRODUCE</div><h3>Food sources</h3><p>Plant and animal foods, alternative proteins, fermentation, cultivated foods.</p></article>
+    <article class="stage feature"><div class="num">03 · PRINT</div><h3>Digital fabrication</h3><p>Food-grade extrusion, edible formulations, layered textures, designed portions.</p></article>
+    <article class="stage"><div class="num">04 · PROCESS</div><h3>Make & preserve</h3><p>Preparation, cooking, fermentation, preservation, packaging, sanitation.</p></article>
+    <article class="stage"><div class="num">05 · DISTRIBUTE</div><h3>Move & store</h3><p>Cooperative procurement, local hubs, inventory, cold chains, resilience.</p></article>
+    <article class="stage"><div class="num">06 · ACCESS</div><h3>Reach everyone</h3><p>Affordability, community kitchens, institutions, cultural and disability access.</p></article>
+    <article class="stage"><div class="num">07 · RECOVER</div><h3>Close the loop</h3><p>Surplus redistribution, by-product use, compost, digestion, water and nutrients.</p></article>
+    <article class="stage"><div class="num">08 · GOVERN</div><h3>Prove & improve</h3><p>Traceability, labor, welfare, environmental accounting, safety, remedy.</p></article>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <div class="section-head"><div><div class="kicker">02 / Design rules</div><h2>Ethics must be measurable</h2><p>No single score can honestly represent every tradeoff. Keep dimensions visible and make the evidence inspectable.</p></div></div>
+  <div class="grid">
+    <div class="card span-4"><div class="kicker">Safety first</div><h3>Novelty is not proof</h3><p class="muted">A printable formulation is not automatically safe. Food safety release remains separate from sustainability or ethics scoring.</p></div>
+    <div class="card span-4"><div class="kicker">Evidence first</div><h3>Claims need provenance</h3><p class="muted">Distinguish measured results, supplier assertions, model estimates, and unresolved questions.</p></div>
+    <div class="card span-4"><div class="kicker">Access by design</div><h3>Affordability matters</h3><p class="muted">Evaluate cost, geographic reach, disability access, cultural fit, and reliability alongside impacts.</p></div>
+  </div>
+</section>
+
+<section class="section" id="lab">
+  <div class="section-head"><div><div class="kicker">03 / Interactive laboratory</div><h2>Explore the system</h2><p>Use this local, self-contained prototype to sketch a meal pathway, compare its production burdens, and record a research question. Entries stay in this page session; nothing is uploaded.</p></div><span class="pill warn">Prototype data only</span></div>
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="pathway">Meal pathway</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="compare">Impact comparison</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ledger">Evidence ledger</button>
+    </div>
+    <div class="panel active" id="panel-pathway">
+      <div class="formgrid">
+        <div class="field"><label for="meal">Meal / product</label><input id="meal" value="Printed vegetable-protein meal"></div>
+        <div class="field"><label for="method">Production pathway</label><select id="method"><option>Conventional kitchen</option><option>Plant-based prepared food</option><option>3D-printed food</option><option>Fermentation-derived ingredient</option><option>Hybrid production</option></select></div>
+        <div class="field"><label for="servings">Target servings</label><input id="servings" type="number" min="1" value="100"></div>
+        <div class="field"><label for="cost">Total production cost ($)</label><input id="cost" type="number" min="0" step=".01" value="250"></div>
+        <div class="field"><label for="waste">Rejected / wasted edible mass (kg)</label><input id="waste" type="number" min="0" step=".01" value="2.5"></div>
+        <div class="field"><label for="energy">Energy input (kWh)</label><input id="energy" type="number" min="0" step=".01" value="18"></div>
+      </div>
+      <div class="actions"><button class="btn" id="calculate">Calculate pathway</button><button class="btn secondary" id="reset">Reset example</button></div>
+      <div class="metric-row" style="margin-top:16px">
+        <div class="metric"><small>Cost / serving</small><strong id="costServing">$2.50</strong></div>
+        <div class="metric"><small>Waste / serving</small><strong id="wasteServing">25 g</strong></div>
+        <div class="metric"><small>Energy / serving</small><strong id="energyServing">0.18 kWh</strong></div>
+        <div class="metric"><small>Method</small><strong id="methodResult" style="font-size:15px">Kitchen</strong></div>
+      </div>
+      <p class="note warning" style="margin-top:14px">Illustrative arithmetic only. These figures are not lifecycle results, verified measurements, nutrition advice, or a safety determination. Comparisons require equivalent boundaries and functional units.</p>
+    </div>
+    <div class="panel" id="panel-compare">
+      <div class="muted" style="font-size:13px;margin-bottom:12px">Illustrative dimension map. Values are deliberately unpopulated: enter measured data before drawing conclusions.</div>
+      <div id="dimensions">
+        <div class="barline"><span>Worker conditions</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Animal welfare</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Land & biodiversity</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Water</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Climate & energy</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Nutrition & safety</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Affordability</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+        <div class="barline"><span>Waste & recovery</span><div class="bar"><i style="width:0%"></i></div><b>—</b></div>
+      </div>
+      <div class="note">No composite “ethical score” is calculated. Each dimension requires its own method, evidence, boundary, and uncertainty.</div>
+    </div>
+    <div class="panel" id="panel-ledger">
+      <div class="formgrid">
+        <div class="field"><label for="claim">Claim or observation</label><input id="claim" placeholder="e.g. Supplier reports 100% renewable electricity"></div>
+        <div class="field"><label for="evidenceStatus">Evidence status</label><select id="evidenceStatus"><option>ASSERTED</option><option>ESTIMATED</option><option>VERIFIED</option><option>UNRESOLVED</option><option>NOT_APPLICABLE</option></select></div>
+        <div class="field"><label for="source">Evidence source / reference</label><input id="source" placeholder="URL, document ID, measurement record"></div>
+        <div class="field"><label for="boundary">Scope / boundary</label><input id="boundary" placeholder="Facility, batch, date range, functional unit"></div>
+      </div>
+      <div class="actions"><button class="btn" id="addClaim">Add to session ledger</button><button class="btn secondary" id="exportClaims">Export CSV</button></div>
+      <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Claim</th><th>Status</th><th>Source</th><th>Boundary</th></tr></thead><tbody id="claimRows"><tr><td colspan="4" class="muted">No claims recorded in this session.</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="printed">
+  <div class="section-head"><div><div class="kicker">04 / Flagship research pathway</div><h2>Printed foods, seriously</h2><p>Digital food fabrication belongs inside the full circuit: formulation, equipment, sanitation, post-processing, distribution, and recovery all count.</p></div><span class="pill">Core research area</span></div>
+  <div class="grid">
+    <div class="card span-6"><div class="kicker">Formulation</div><h3>What can be printed?</h3><p class="muted">Food-grade pastes, gels, doughs, multi-material layers, and hybrid processes. Assess ingredient identity, allergens, rheology, storage stability, nutrition, taste, and supply resilience.</p></div>
+    <div class="card span-6"><div class="kicker">Equipment</div><h3>Can it be cleaned and controlled?</h3><p class="muted">Food-contact materials, nozzle geometry, dead spaces, disassembly, sanitation validation, calibration, temperature exposure, and maintenance are part of the process.</p></div>
+    <div class="card span-6"><div class="kicker">Economics</div><h3>What is the real serving cost?</h3><p class="muted">Include labor, cleaning, energy, failed prints, depreciation, maintenance, ingredients, packaging, and rejected output—not just ingredient price.</p></div>
+    <div class="card span-6"><div class="kicker">Ethical test</div><h3>Who benefits, who bears risk?</h3><p class="muted">Examine access, worker impacts, ownership of recipes and printers, platform dependence, waste, and whether the technology solves a real need.</p></div>
+  </div>
+</section>
+
+<section class="section" id="experiments">
+  <div class="section-head"><div><div class="kicker">05 / Research program</div><h2>First five experiments</h2><p>These are proposed studies, not completed results.</p></div><span class="pill warn">All NOT RUN</span></div>
+  <div class="card">
+    <div class="experiment"><div><h4>EF-001 · Printed vs conventionally portioned meal</h4><p>Serving-mass variation, rejects, time, energy, cleaning, labor, sensory acceptability.</p></div><span class="pill warn">NOT RUN</span></div>
+    <div class="experiment"><div><h4>EF-002 · Full cost per accepted serving</h4><p>Include labor, cleaning, depreciation, maintenance, energy, and failed output.</p></div><span class="pill warn">NOT RUN</span></div>
+    <div class="experiment"><div><h4>EF-003 · Traceability completeness</h4><p>Test missing and conflicting provenance; measure detection, false assurance, and trace time.</p></div><span class="pill warn">NOT RUN</span></div>
+    <div class="experiment"><div><h4>EF-004 · Side-stream ingredient suitability</h4><p>Begin with literature and supplier evidence; assess legal status and hazards before any consumption test.</p></div><span class="pill warn">NOT RUN</span></div>
+    <div class="experiment"><div><h4>EF-005 · Access and affordability model</h4><p>Compare local kitchen, centralized production, and hybrid hub models without hiding burdens.</p></div><span class="pill warn">NOT RUN</span></div>
+  </div>
+</section>
+
+<section class="section" id="governance">
+  <div class="section-head"><div><div class="kicker">06 / Accountability</div><h2>Evidence, challenge, remedy</h2><p>Ethical food claims need a chain of custody and a path for correction when the evidence fails.</p></div></div>
+  <div class="grid">
+    <div class="card span-8"><h3>Keep these dimensions separate</h3><div class="metric-row">
+      <div class="metric"><small>People</small><strong>Labor</strong></div><div class="metric"><small>Animals</small><strong>Welfare</strong></div><div class="metric"><small>Ecology</small><strong>Land / water</strong></div><div class="metric"><small>Community</small><strong>Access</strong></div>
+    </div><p class="muted">Also record climate and energy, nutrition and safety, ownership and data rights, packaging, waste, and recovery. A strong result in one area cannot cancel harm in another.</p></div>
+    <div class="card span-4"><div class="kicker">Safety gate</div><h3>Not authorized for service</h3><p class="muted">This prototype does not approve food, ingredients, printers, or processes. Any real-world pilot needs qualified food-safety review and applicable regulatory compliance.</p><span class="pill stop">NO RELEASE AUTHORITY</span></div>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>ETHICAL FOOD · THE FULL FOOD CIRCUIT</strong>
+  <p>Foundation interface · 2026 · Research scaffold only. No certifications, experiments, or deployment approvals are claimed.</p>
+  <p>Project baseline: provenance · safety · access · accountability · recovery.</p>
+</footer>
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('[data-tab]')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+t.dataset.tab));
+  }));
+  const $=id=>document.getElementById(id);
+  function calculate(){
+    const servings=Math.max(1,Number($('servings').value)||1);
+    const cost=Math.max(0,Number($('cost').value)||0);
+    const waste=Math.max(0,Number($('waste').value)||0);
+    const energy=Math.max(0,Number($('energy').value)||0);
+    $('costServing').textContent='$'+(cost/servings).toFixed(2);
+    $('wasteServing').textContent=(waste*1000/servings).toFixed(1)+' g';
+    $('energyServing').textContent=(energy/servings).toFixed(3)+' kWh';
+    $('methodResult').textContent=$('method').value.replace('3D-','');
+  }
+  $('calculate').addEventListener('click',calculate);
+  $('reset').addEventListener('click',()=>{
+    $('meal').value='Printed vegetable-protein meal';$('method').selectedIndex=0;
+    $('servings').value=100;$('cost').value=250;$('waste').value=2.5;$('energy').value=18;calculate();
+  });
+  let claims=[];
+  function renderClaims(){
+    const tbody=$('claimRows');tbody.innerHTML='';
+    if(!claims.length){tbody.innerHTML='<tr><td colspan="4" class="muted">No claims recorded in this session.</td></tr>';return;}
+    claims.forEach(c=>{const tr=document.createElement('tr');[c.claim,c.status,c.source,c.boundary].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
+  }
+  $('addClaim').addEventListener('click',()=>{
+    const claim=$('claim').value.trim();if(!claim){$('claim').focus();return;}
+    claims.push({claim,status:$('evidenceStatus').value,source:$('source').value.trim(),boundary:$('boundary').value.trim()});
+    $('claim').value='';renderClaims();
+  });
+  $('exportClaims').addEventListener('click',()=>{
+    const rows=[['claim','status','source','boundary'],...claims.map(c=>[c.claim,c.status,c.source,c.boundary])];
+    const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ethical-food-claims.csv';a.click();URL.revokeObjectURL(a.href);
+  });
+  calculate();
+})();
+</script>
+</body>
+</html>
