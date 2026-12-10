@@ -1,0 +1,96 @@
+{
+  "format": "flat-stack",
+  "file_count": 18,
+  "files": [
+    {
+      "file": "CLAIMS_LEDGER_TEMPLATE.csv",
+      "bytes": 110,
+      "sha256": "f12c9b4ac013e747680c7d559ebe2ab7dc2a133aa95b20cee8c38f9bada559c7"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "bytes": 693,
+      "sha256": "0424d6dce8e5bb48c9962622b2977986aef0c169b5ef6d8ed4283f5ce7bf1c6a"
+    },
+    {
+      "file": "FOOD_CIRCUIT_DATA_MODEL.md",
+      "bytes": 1773,
+      "sha256": "f7f34f6c3076cd875a03e8e765cd95e4dfc1cd38ccb175fff236b3eb68b953bd"
+    },
+    {
+      "file": "GOVERNANCE_AND_ETHICS.md",
+      "bytes": 1198,
+      "sha256": "ef8c895df21c4a7c13cfa3a4102863b66b8a65bf7be19e53e060366ad4214bcc"
+    },
+    {
+      "file": "IMPACT_RECORD_TEMPLATE.csv",
+      "bytes": 146,
+      "sha256": "2110196368a8e5c8859200e13eb25b503dac55fa50c89ba34e987de87d0a3c72"
+    },
+    {
+      "file": "INGREDIENT_LOT_TEMPLATE.csv",
+      "bytes": 178,
+      "sha256": "03393f2f3189d3947c7e7dc97a5fd0e276d15bdddabd7c02f3e0b32bac40bc14"
+    },
+    {
+      "file": "INITIAL_EXPERIMENTS.md",
+      "bytes": 1326,
+      "sha256": "40fb4e21cb8bb70c1a9942d3403083e15151550ab3cb2700e0dd833e2ed376d5"
+    },
+    {
+      "file": "LABORATORY_SPEC.md",
+      "bytes": 1417,
+      "sha256": "4b59521242184cd4dd3080aa59a8902bff00c20537fb800d09e0040f7e8a6a21"
+    },
+    {
+      "file": "LICENSE_DECISION.md",
+      "bytes": 336,
+      "sha256": "69c0d1d5e44fb5d12722105cd16d627a4a7bd21114d17be4b64b84cfeed24edc"
+    },
+    {
+      "file": "PRINTED_FOODS_RESEARCH.md",
+      "bytes": 2558,
+      "sha256": "036eeb55174f6ace2b4399520d6616ea1f0c7878a1df39de97931d4539544a2d"
+    },
+    {
+      "file": "PROJECT_CHARTER.md",
+      "bytes": 1505,
+      "sha256": "f9f1bac7d4e751cd1029b3bdafb35286487689a351a7627b25fc40695854c014"
+    },
+    {
+      "file": "README.md",
+      "bytes": 2775,
+      "sha256": "78de6eda941e922337e07b34dd17227710f4ca5b3c563e36ff17547a17c95dd9"
+    },
+    {
+      "file": "REPOSITORY_STRUCTURE.md",
+      "bytes": 682,
+      "sha256": "f507aff2bdfe9e35f629834a1bcd48de0e0e0a0ade89acfa87ab722ebcc0a1c8"
+    },
+    {
+      "file": "RESEARCH_ROADMAP.md",
+      "bytes": 1520,
+      "sha256": "8e63ebf0516b900ce4f0ed0fbdd982d766a9f20f9fa83e822714f4d2c34848bf"
+    },
+    {
+      "file": "SAFETY_AND_ASSURANCE.md",
+      "bytes": 1528,
+      "sha256": "cba0922ea9ee93342bb50ea03d71e918b9ad790f193bd2cdcce46557993b7305"
+    },
+    {
+      "file": "STATUS.md",
+      "bytes": 628,
+      "sha256": "13f22c2f2da20f35a0ec6a6a29e7c14fcf7c3a617d97f0b1a85498aae43c2a56"
+    },
+    {
+      "file": "SYSTEM_ARCHITECTURE.md",
+      "bytes": 1384,
+      "sha256": "0f57941c360945d574817df6a89143844cd6f74281e7cb2b27829e6e91f2f4d3"
+    },
+    {
+      "file": "TRANSFORMATION_TEMPLATE.csv",
+      "bytes": 135,
+      "sha256": "fd0c0074efcada8e98671f7ee217540f3696a2cc50cdaff8c1c02411c67ef827"
+    }
+  ]
+}
